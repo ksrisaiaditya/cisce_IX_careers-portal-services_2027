@@ -1275,6 +1275,20 @@ body.is-chief #candidate-view,body.is-chief #candidate-view.active,body.is-chief
 }
 
 </style>
+
+<style id="external-examiner-workspace-style">
+body.is-external #main-nav{display:none!important}
+body.is-external .page-view:not(#external-view){display:none!important}
+body.is-external #external-view{display:block!important;background:transparent;border:0;padding:0;box-shadow:none}
+body.is-external .portal-header{background:linear-gradient(115deg,#10243d,#17466b);border-bottom-color:#c99b2e}
+#externalRubricFields .form-field{background:#f7f9fc;border:1px solid #dbe3ed;border-radius:9px;padding:12px}
+#externalRubricFields label{line-height:1.45}
+#externalRubricFields input{font-weight:800}
+.external-total{font-size:20px;font-weight:900;color:#14532d;padding:12px;background:#dcfce7;border-radius:8px}
+.external-entry-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:650px){#external-view{padding:0!important}.external-entry-row{align-items:flex-start}}
+</style>
+
 </head>
 <body id="portalBody">
 <div id="registrationMaintenancePage" role="status" aria-live="polite">
@@ -1332,11 +1346,12 @@ body.is-chief #candidate-view,body.is-chief #candidate-view.active,body.is-chief
 
                     <select id="loginRole" class="form-input" required>
 
-                        <option value="SCHOOL_ADMIN">INSTITUTIONAL / SCHOOL ADMIN LOGIN DASHBOARD</option>
+                        <option value="SCHOOL_ADMIN">INSTITUTIONAL / SCHOOL ADMIN'S LOGIN DASHBOARD</option>
 
                         <option value="COUNCIL_OFFICER">CICSE EXAMINATION CONTROLLER'S OFFICE DASHBOARD</option>
 
                         <option value="CHIEF_COORDINATOR">CICSE CHIEF COORDINATOR'S OFFICE DASHBOARD</option>
+<option value="EXTERNAL_EXAMINER">CISCE CLASS – IX EXTERNAL EXAMINER'S LOGIN DASHBOARD</option>
 
                     </select>
 
@@ -1429,7 +1444,7 @@ body.is-chief #candidate-view,body.is-chief #candidate-view.active,body.is-chief
 </section>
 <section id="compliance-view" class="page-view">
  <div class="page-title"><div><p class="eyebrow">SCHOOL ACTION TRACKER</p><h2>SCHOOL COMPLIANCE & ACKNOWLEDGEMENTS</h2><p>Track receipt of published instructions and school-wise action status.</p></div></div>
- <div class="admin-hint">SCHOOL ADMINISTRATORS CAN ACKNOWLEDGE RECEIPT OF CIRCULARS. THE CHIEF COORDINATOR CAN REVIEW ACKNOWLEDGEMENT STATUS. THIS DEMO TRACKS STATUS IN THIS BROWSER ONLY.</div>
+ <div class="admin-hint">SCHOOL ADMINISTRATORS CAN ACKNOWLEDGE RECEIPT OF CIRCULARS. THE CHIEF COORDINATOR CAN REVIEW ACKNOWLEDGEMENT STATUS. THIS DEMO TRACKS STATUS IN THE CISCE SERVER.</div>
  <div id="complianceList" class="item-list"></div>
 </section>
 <section id="candidate-view" class="page-view">
@@ -1487,12 +1502,12 @@ body.is-chief #candidate-view,body.is-chief #candidate-view.active,body.is-chief
  <div class="section-grid">
   <div class="panel" style="grid-column:1/-1;border:2px solid #c99b2e">
    <h3>PORTAL MAINTENANCE & SERVICE WINDOW</h3>
-   <p class="file-note">CONFIGURE THE DAILY MAINTENANCE WINDOW. WHEN ACTIVE, THE MAINTENANCE NOTICE APPEARS BEFORE LOGIN AND ALL PORTAL ROLES ARE TEMPORARILY BLOCKED. SETTINGS ARE SAVED IN THIS BROWSER.</p>
+   <p class="file-note">CONFIGURE THE DAILY MAINTENANCE WINDOW. WHEN ACTIVE, THE MAINTENANCE NOTICE APPEARS BEFORE LOGIN AND ALL PORTAL ROLES ARE TEMPORARILY BLOCKED. SETTINGS ARE SAVED IN THE CISCE DATABASE SERVER.</p>
    <form id="maintenanceSettingsForm">
     <div class="form-grid">
      <div class="form-field"><label for="maintenanceEnabled">SCHEDULED MAINTENANCE</label><select id="maintenanceEnabled"><option value="true">ENABLED</option><option value="false">DISABLED</option></select></div>
-     <div class="form-field"><label for="maintenanceStart">START TIME (LOCAL TIME)</label><input id="maintenanceStart" type="time" required value="00:00"></div>
-     <div class="form-field"><label for="maintenanceEnd">END TIME (LOCAL TIME)</label><input id="maintenanceEnd" type="time" required value="06:00"></div>
+     <div class="form-field"><label for="maintenanceStart">START TIME (IST TIME)</label><input id="maintenanceStart" type="time" required value="00:00"></div>
+     <div class="form-field"><label for="maintenanceEnd">END TIME (IST TIME)</label><input id="maintenanceEnd" type="time" required value="06:00"></div>
      <div class="form-field full"><label for="maintenanceNotice">PUBLIC MAINTENANCE MESSAGE</label><textarea id="maintenanceNotice" maxlength="500">THE PORTAL IS CURRENTLY UNDERGOING SCHEDULED SYSTEM MAINTENANCE AS PART OF ITS ROUTINE TECHNICAL AND ADMINISTRATIVE UPGRADES. DURING THIS PERIOD, ACCESS TO ALL PORTAL FACILITIES AND ASSOCIATED SERVICES SHALL REMAIN TEMPORARILY SUSPENDED. FULL OPERATIONAL ACCESS SHALL BE RESTORED AUTOMATICALLY UPON THE SUCCESSFUL COMPLETION OF THE PRESCRIBED MAINTENANCE WINDOW. USERS ARE KINDLY REQUESTED TO REVISIT THE PORTAL THEREAFTER.</textarea></div>
     </div>
     <div class="form-actions"><button class="btn-action" type="submit">SAVE MAINTENANCE SETTINGS</button><button class="btn-action btn-secondary" type="button" onclick="loadMaintenanceSettingsToForm()">RESET FORM</button></div>
@@ -1518,10 +1533,27 @@ body.is-chief #candidate-view,body.is-chief #candidate-view.active,body.is-chief
   <div class="panel"><h3>SCHEDULE A MEETING / CONFERENCE</h3><form id="meetingForm"><div class="form-grid"><div class="form-field full"><label for="meetingTitle">MEETING TITLE</label><input id="meetingTitle" required></div><div class="form-field"><label for="meetingDate">DATE & TIME</label><input id="meetingDate" type="datetime-local" required></div><div class="form-field"><label for="meetingVenue">VENUE / ONLINE PLATFORM</label><input id="meetingVenue" required></div><div class="form-field full"><label for="meetingAgenda">AGENDA / INSTRUCTIONS</label><textarea id="meetingAgenda" required></textarea></div></div><div class="form-actions"><button class="btn-action" type="submit">PUBLISH MEETING</button></div></form></div>
   <div class="panel"><h3>ADD SCHOOL TO DIRECTORY</h3><form id="schoolForm"><div class="form-grid"><div class="form-field full"><label for="schoolName">SCHOOL NAME</label><input id="schoolName" required></div><div class="form-field"><label for="schoolCode">SCHOOL CODE</label><input id="schoolCode" required></div><div class="form-field"><label for="schoolHead">HEAD OF SCHOOL / DESIGNATION</label><input id="schoolHead"></div><div class="form-field full"><label for="schoolAddress">OFFICIAL ADDRESS</label><textarea id="schoolAddress" required></textarea></div><div class="form-field"><label for="schoolContact">OFFICIAL CONTACT (OPTIONAL)</label><input id="schoolContact"></div><div class="form-field"><label for="schoolEmail">OFFICIAL EMAIL (OPTIONAL)</label><input id="schoolEmail" type="email"></div></div><div class="form-actions"><button class="btn-action" type="submit">ADD SCHOOL RECORD</button></div></form></div>
   <div class="panel"><h3>PUBLISH AN OFFICIAL PDF DOCUMENT</h3><p style="font-size:12px;margin-bottom:12px">Upload an official PDF circular, notification, guideline, form or other document. Once published, the document will appear in the Official PDF Library for the selected recipient group. Eligible authenticated users can preview and download it.</p><form id="pdfUploadForm"><div class="form-grid"><div class="form-field full"><label for="pdfTitle">DOCUMENT TITLE</label><input id="pdfTitle" required maxlength="140" placeholder="ENTER THE OFFICIAL DOCUMENT TITLE"></div><div class="form-field"><label for="pdfReference">REFERENCE / CIRCULAR NUMBER</label><input id="pdfReference" maxlength="80" placeholder="E.G. CC/2026/001"></div><div class="form-field"><label for="pdfCategory">DOCUMENT CATEGORY</label><select id="pdfCategory" required><option>OFFICIAL CIRCULAR</option><option>EXAMINATION</option><option>ACADEMIC</option><option>ADMINISTRATIVE</option><option>FORMS & TEMPLATES</option><option>GUIDELINES</option><option>OTHER</option></select></div><div class="form-field"><label for="pdfIssueDate">ISSUE DATE</label><input id="pdfIssueDate" type="date" required></div><div class="form-field"><label for="pdfAudience">RECIPIENTS</label><select id="pdfAudience"><option>ALL AUTHENTICATED PORTAL USERS</option><option>ALL HEADS OF SCHOOLS</option><option>SCHOOL ADMINISTRATORS</option><option>COUNCIL OFFICERS</option></select></div><div class="form-field full"><label for="pdfDescription">DOCUMENT DESCRIPTION / INSTRUCTIONS</label><textarea id="pdfDescription" maxlength="1200" placeholder="BRIEFLY DESCRIBE THE DOCUMENT AND ANY ACTION REQUIRED"></textarea></div><div class="form-field full"><div class="upload-zone"><label for="pdfFile">SELECT PDF FILE</label><input id="pdfFile" type="file" accept="application/pdf,.pdf" required><p class="file-note">PDF FORMAT ONLY · MAXIMUM FILE SIZE 15 MB · THE FILE IS CHECKED BEFORE PUBLICATION · CONFIRM RECIPIENT ACCESS BEFORE PUBLISHING.</p></div></div></div><div class="form-actions"><button class="btn-action" type="submit">PUBLISH OFFICIAL PDF</button><button class="btn-action btn-secondary" type="reset">CLEAR FORM</button></div></form></div>
-  <div class="panel"><h3>ADMINISTRATIVE RECORD OVERVIEW</h3><div id="adminOverview" class="item-list"></div><p style="font-size:11px;margin-top:12px">Deletion is permanent in this browser. For audit purposes, export or archive official records before removing them.</p></div>
+  <div class="panel"><h3>ADMINISTRATIVE RECORD OVERVIEW</h3><div id="adminOverview" class="item-list"></div><p style="font-size:11px;margin-top:12px">Deletion is permanent in the server database. For audit purposes, export or archive official records before removing them.</p></div>
  </div>
- <div class="panel" style="margin-top:16px"><h3>REVIEW SCHOOL SUBMISSIONS & QUERIES</h3><p style="font-size:12px">Use the SCHOOL SUBMISSIONS and CLARIFICATIONS sections to review incoming records and publish responses. All changes are recorded in this browser's local storage.</p><div class="form-actions"><button class="btn-action" onclick="openView('submissions-view')">REVIEW SUBMISSIONS</button><button class="btn-action btn-secondary" onclick="openView('queries-view')">REVIEW QUERIES</button></div></div>
+ <div class="panel" style="margin-top:16px"><h3>REVIEW SCHOOL SUBMISSIONS & QUERIES</h3><p style="font-size:12px">Use the SCHOOL SUBMISSIONS and CLARIFICATIONS sections to review incoming records and publish responses. All changes are recorded in the CISCE's database storage.</p><div class="form-actions"><button class="btn-action" onclick="openView('submissions-view')">REVIEW SUBMISSIONS</button><button class="btn-action btn-secondary" onclick="openView('queries-view')">REVIEW QUERIES</button></div></div>
 </section>
+
+<section id="external-view" class="page-view">
+ <div class="page-title"><div><p class="eyebrow">AUTHORISED EXTERNAL EXAMINER WORKSPACE</p><h2>EXTERNAL PROJECT ASSESSMENT — MARKS ENTRY</h2><p id="externalSubjectLine">SUBJECT ALLOCATION</p></div><span class="pill pending" id="externalScheduleLine">SCHEDULE</span></div>
+ <div class="notice-banner"><strong>ASSESSMENT CONTROL:</strong> ENTER MARKS ONLY AFTER COMPLETING THE PROJECT INSPECTION, DEMONSTRATION AND VIVA, WHERE APPLICABLE. VERIFY THE HALL TICKET AND EACH RUBRIC COMPONENT BEFORE SUBMISSION. A SUBMISSION IS LOCKED AFTER IT IS RECORDED.</div>
+ <div class="panel"><h3 id="externalRubricHeading">PRESCRIBED EXTERNAL MARKING RUBRIC</h3><p id="externalRubricSummary" class="data-note"></p>
+  <form id="externalMarksForm" onsubmit="submitExternalMarks(event)">
+   <div class="form-grid"><div class="form-field full"><label for="externalCandidateSelect">CANDIDATE HALL TICKET NUMBER — SELECT THE CANDIDATE</label><select id="externalCandidateSelect" required><option value="">SELECT HALL TICKET NUMBER</option></select></div>
+   <div class="form-field full"><label for="externalCandidateName">CANDIDATE NAME</label><input id="externalCandidateName" readonly placeholder="AUTOMATICALLY DISPLAYED"></div></div>
+   <div id="externalRubricFields" class="form-grid" style="margin-top:16px"></div>
+   <div class="form-field" style="margin-top:14px"><label for="externalExaminerRemarks">EXAMINER OBSERVATIONS / REMARKS</label><textarea id="externalExaminerRemarks" maxlength="1500" placeholder="RECORD CONCISE, SUBJECT-RELATED OBSERVATIONS."></textarea></div>
+   <div class="form-actions"><button class="btn-action btn-success" id="externalSubmitButton" type="submit">VERIFY & SUBMIT EXTERNAL MARKS</button><button class="btn-action btn-secondary" type="reset" onclick="setTimeout(clearExternalCandidateName,0)">CLEAR FORM</button></div>
+   <p class="data-note">THE TOTAL IS CALCULATED AUTOMATICALLY. MAXIMUM EXTERNAL MARKS FOR THIS SUBJECT: <strong id="externalMaximumLabel"></strong>.</p>
+  </form>
+ </div>
+ <div class="panel"><div class="records-heading"><div><h3>SUBMISSIONS RECORDED IN THE CISCE DATABASE</h3><p class="data-note">This list is saved and extracted from the CISCE's server database.</p></div><button class="btn-action btn-secondary btn-small" onclick="exportExternalMarksCSV()">EXPORT CSV</button></div><div id="externalSubmissionList" class="item-list"><div class="empty-state">NO MARKS HAVE BEEN SUBMITTED IN THE CISCE DATABASE.</div></div></div>
+</section>
+
 </main>
 
 <div class="document-modal" id="pdfPreviewModal" role="dialog" aria-modal="true" aria-label="PDF document preview" onclick="if(event.target===this)closePdfPreview()"><div class="document-modal-card"><div class="document-modal-head"><strong id="pdfPreviewTitle">OFFICIAL PDF PREVIEW</strong><button class="btn-action btn-secondary btn-small" type="button" onclick="closePdfPreview()">CLOSE PREVIEW</button></div><iframe id="pdfPreviewFrame" title="Official PDF document preview"></iframe></div></div>
@@ -2025,7 +2057,7 @@ function saveMaintenanceSettings(event){
  };
  maintenanceRevokedUntil=0;localStorage.removeItem('portalMaintenanceRevokedUntil');
  try{localStorage.setItem(MAINTENANCE_STORAGE_KEY,JSON.stringify(maintenanceSettings));}
- catch(e){alert('MAINTENANCE SETTINGS COULD NOT BE SAVED IN THIS BROWSER.');return;}
+ catch(e){alert('MAINTENANCE SETTINGS COULD NOT BE SAVED IN IN THE CISCE DATABASE.');return;}
  updateMaintenanceUI();
  toast('MAINTENANCE SETTINGS SAVED.');
 }
@@ -2049,7 +2081,7 @@ function updateCandidateReleaseUI(){
  const state=getCandidateReleaseState();const modal=document.getElementById('candidateReleaseModal');
  const adminStatus=document.getElementById('candidateReleaseAdminStatus');const adminWindow=document.getElementById('candidateReleaseAdminWindow');
  if(adminStatus)adminStatus.textContent='CANDIDATE PUBLICATION STATUS: '+(state.locked?'SCHEDULED — RECORDS HELD':candidateReleaseSettings.enabled?'RELEASED — PUBLICATION TIME REACHED':'IMMEDIATE ACCESS — SCHEDULE DISABLED');
- if(adminWindow)adminWindow.textContent=state.releaseDate?'PUBLICATION TIME: '+state.releaseDate.toLocaleString('en-IN')+' · LOCAL DEVICE TIME':'NO FUTURE PUBLICATION TIME IS ACTIVE';
+ if(adminWindow)adminWindow.textContent=state.releaseDate?'PUBLICATION TIME: '+state.releaseDate.toLocaleString('en-IN')+' · IST DEVICE TIME':'NO FUTURE PUBLICATION TIME IS ACTIVE';
  const candidateSection=document.getElementById('candidate-view');
  const candidateSectionActive=!!(candidateSection&&candidateSection.classList.contains('active'));
  const shouldShow=!!(state.locked&&!isChief()&&currentRole&&candidateSectionActive);
@@ -2060,7 +2092,7 @@ function updateCandidateReleaseUI(){
 }
 function loadCandidateReleaseForm(){const enabled=document.getElementById('candidateReleaseEnabled');if(!enabled)return;enabled.value=String(candidateReleaseSettings.enabled);document.getElementById('candidateReleaseAt').value=candidateReleaseSettings.releaseAt||'';document.getElementById('candidateReleaseMessage').value=candidateReleaseSettings.message||DEFAULT_CANDIDATE_RELEASE.message;}
 function saveCandidateReleaseSettings(event){event.preventDefault();if(!isChief()){toast('CHIEF COORDINATOR ACCESS REQUIRED.');return;}const enabled=document.getElementById('candidateReleaseEnabled').value==='true';const releaseAt=document.getElementById('candidateReleaseAt').value;if(enabled&&!releaseAt){alert('PLEASE SELECT THE OFFICIAL CANDIDATE RECORD PUBLICATION DATE AND TIME.');return;}if(enabled&&new Date(releaseAt)<=new Date()){if(!confirm('THE SELECTED PUBLICATION TIME IS NOW OR IN THE PAST. RECORDS WILL BE AVAILABLE IMMEDIATELY. CONTINUE?'))return;}
- candidateReleaseSettings={enabled,releaseAt,message:document.getElementById('candidateReleaseMessage').value.trim()||DEFAULT_CANDIDATE_RELEASE.message};try{localStorage.setItem(CANDIDATE_RELEASE_KEY,JSON.stringify(candidateReleaseSettings));}catch(e){alert('THE CANDIDATE PUBLICATION SETTINGS COULD NOT BE SAVED IN THIS BROWSER.');return;}updateCandidateReleaseUI();if(!getCandidateReleaseState().locked&&!isChief())renderCandidateRecords(CANDIDATE_RECORDS);toast('CANDIDATE PUBLICATION SCHEDULE SAVED.');}
+ candidateReleaseSettings={enabled,releaseAt,message:document.getElementById('candidateReleaseMessage').value.trim()||DEFAULT_CANDIDATE_RELEASE.message};try{localStorage.setItem(CANDIDATE_RELEASE_KEY,JSON.stringify(candidateReleaseSettings));}catch(e){alert('THE CANDIDATE PUBLICATION SETTINGS COULD NOT BE SAVED IN THE CISCE DATABASE.');return;}updateCandidateReleaseUI();if(!getCandidateReleaseState().locked&&!isChief())renderCandidateRecords(CANDIDATE_RECORDS);toast('CANDIDATE PUBLICATION SCHEDULE SAVED.');}
 
 const DEFAULT_DASHBOARD_GRID_HTML=document.querySelector('.dashboard-grid')?.innerHTML||'';
 const DEFAULT_HOME_TITLE=document.querySelector('#home-view .welcome-panel h2')?.textContent||'';
@@ -2073,7 +2105,7 @@ const seedSchool={name:"ST. JOSEPH'S PUBLIC SCHOOL",code:'TSSJPSMLK050',address:
 function emptyData(){return {circulars:[],announcements:[],deadlines:[],meetings:[],schools:[seedSchool],submissions:[],queries:[],pdfDocuments:[],pdfAcknowledgements:[]};}
 function loadData(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(!saved||typeof saved!=='object')return emptyData();const base=emptyData();for(const k of Object.keys(base)){if(Array.isArray(saved[k]))base[k]=saved[k];}if(!base.schools.some(s=>s.code===seedSchool.code))base.schools.unshift(seedSchool);return base;}catch(e){return emptyData();}}
 let portalData=loadData();
-function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(portalData));}catch(e){alert('LOCAL STORAGE IS FULL OR UNAVAILABLE. EXPORT OR CLEAR OLD BROWSER DATA.');}}
+function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(portalData));}catch(e){alert('CISCE STORAGE IS FULL OR UNAVAILABLE. EXPORT OR CLEAR OLD DATA.');}}
 function id(){return 'REC-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7).toUpperCase();}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmtDate(v){if(!v)return 'NOT SPECIFIED';const d=new Date(v+'T00:00:00');return isNaN(d)?esc(v):d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();}
@@ -2091,7 +2123,7 @@ function switchView(viewId,button){
 }
 // PDF FILE STORAGE: INDEXEDDB STORES THE FILE BINARY; LOCAL STORAGE STORES ITS PUBLISHED METADATA.
 const PDF_DB_NAME='careers_portal_pdf_v1';
-function openPdfDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('INDEXEDDB IS NOT AVAILABLE IN THIS BROWSER.'));return;}const req=indexedDB.open(PDF_DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('pdfFiles'))db.createObjectStore('pdfFiles',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('COULD NOT OPEN DOCUMENT STORAGE.'));});}
+function openPdfDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('INDEXEDDB IS NOT AVAILABLE.'));return;}const req=indexedDB.open(PDF_DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('pdfFiles'))db.createObjectStore('pdfFiles',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('COULD NOT OPEN DOCUMENT STORAGE.'));});}
 async function storePdfFile(record){const db=await openPdfDB();return new Promise((resolve,reject)=>{const tx=db.transaction('pdfFiles','readwrite');tx.objectStore('pdfFiles').put(record);tx.oncomplete=()=>{db.close();resolve(true);};tx.onerror=()=>{db.close();reject(tx.error||new Error('PDF COULD NOT BE SAVED.'));};});}
 async function getPdfFile(fileId){const db=await openPdfDB();return new Promise((resolve,reject)=>{const tx=db.transaction('pdfFiles','readonly');const req=tx.objectStore('pdfFiles').get(fileId);req.onsuccess=()=>{const result=req.result;db.close();resolve(result||null);};req.onerror=()=>{db.close();reject(req.error||new Error('PDF COULD NOT BE READ.'));};});}
 async function removePdfFile(fileId){const db=await openPdfDB();return new Promise((resolve,reject)=>{const tx=db.transaction('pdfFiles','readwrite');tx.objectStore('pdfFiles').delete(fileId);tx.oncomplete=()=>{db.close();resolve(true);};tx.onerror=()=>{db.close();reject(tx.error||new Error('PDF COULD NOT BE REMOVED.'));};});}
@@ -2101,12 +2133,12 @@ function acknowledgePdf(docId){if(currentRole!=='SCHOOL_ADMIN'){toast('SCHOOL AD
 function clearPdfFilters(){document.getElementById('pdfSearch').value='';document.getElementById('pdfCategoryFilter').value='';document.getElementById('pdfSort').value='newest';renderPdfDocuments();}
 function renderPdfDocuments(){const host=document.getElementById('pdfDocumentList');if(!host)return;const q=(document.getElementById('pdfSearch')?.value||'').trim().toLowerCase();const cat=document.getElementById('pdfCategoryFilter')?.value||'';const sort=document.getElementById('pdfSort')?.value||'newest';const all=(portalData.pdfDocuments||[]);const docs=[...all].filter(d=>canViewPdf(d)&&(!cat||d.category===cat)&&(!q||[d.title,d.reference,d.category,d.description,d.fileName].join(' ').toLowerCase().includes(q)));docs.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='oldest'?(a.publishedAt||'').localeCompare(b.publishedAt||''):(b.publishedAt||'').localeCompare(a.publishedAt||''));document.getElementById('pdfDocumentCount').textContent=docs.length+' AVAILABLE / '+all.length+' TOTAL';const dash=document.getElementById('dashboardPdfCount');if(dash)dash.textContent=all.filter(canViewPdf).length;if(!docs.length){host.innerHTML='<div class="empty-state document-empty">'+(all.length?'NO DOCUMENTS ARE AVAILABLE TO THIS LOGIN OR MATCH THE SEARCH CRITERIA.':'NO OFFICIAL PDF DOCUMENTS HAVE BEEN PUBLISHED.')+'</div>';return;}host.innerHTML=docs.map(d=>{const ackCount=(portalData.pdfAcknowledgements||[]).filter(x=>x.docId===d.id).length;const mine=hasAcknowledgedPdf(d.id);const ackAction=currentRole==='SCHOOL_ADMIN'?`<button class="btn-action btn-small ${mine?'btn-secondary':'btn-success'}" onclick="acknowledgePdf('${d.id}')" ${mine?'disabled':''}>${mine?'RECEIPT ACKNOWLEDGED':'ACKNOWLEDGE RECEIPT'}</button>`:'';return `<article class="document-card"><div class="document-icon">PDF</div><h3>${esc(d.title)}</h3><div class="record-meta"><span class="pill">${esc(d.category)}</span><span>REF: ${esc(d.reference||'NOT ASSIGNED')}</span><span>ISSUED: ${fmtDate(d.issueDate)}</span></div><p>${esc(d.description||'OFFICIAL DOCUMENT PUBLISHED BY THE CHIEF COORDINATOR.')}</p><p>FILE: ${esc(d.fileName)} · ${esc(d.fileSizeLabel)} · RECIPIENTS: ${esc(d.audience)}</p><div class="document-meta-line">PUBLISHED: ${esc(new Date(d.publishedAt).toLocaleString('en-IN'))}</div>${isChief()?`<div class="document-meta-line">SCHOOL ACKNOWLEDGEMENTS RECORDED: ${ackCount}</div>`:''}${mine?'<span class="document-status">RECEIPT ACKNOWLEDGED</span>':''}<div class="document-actions"><button class="btn-action btn-small" onclick="openPublishedPdf('${d.id}')">PREVIEW PDF</button><button class="btn-action btn-small btn-secondary" onclick="downloadPublishedPdf('${d.id}')">DOWNLOAD</button>${ackAction}${isChief()?`<button class="btn-action btn-small btn-danger" onclick="deletePublishedPdf('${d.id}')">REMOVE</button>`:''}</div></article>`;}).join('');}
 let activePdfObjectUrl=null;
-async function openPublishedPdf(fileId){try{const item=await getPdfFile(fileId);if(!item||!item.blob){toast('THE PDF FILE IS NOT AVAILABLE IN THIS BROWSER.');return;}if(activePdfObjectUrl)URL.revokeObjectURL(activePdfObjectUrl);activePdfObjectUrl=URL.createObjectURL(item.blob);const meta=(portalData.pdfDocuments||[]).find(d=>d.id===fileId);document.getElementById('pdfPreviewTitle').textContent=meta?meta.title:'OFFICIAL PDF PREVIEW';document.getElementById('pdfPreviewFrame').src=activePdfObjectUrl;document.getElementById('pdfPreviewModal').classList.add('open');document.body.style.overflow='hidden';}catch(e){toast('UNABLE TO OPEN THE PDF FILE.');}}
+async function openPublishedPdf(fileId){try{const item=await getPdfFile(fileId);if(!item||!item.blob){toast('THE PDF FILE IS NOT AVAILABLE.');return;}if(activePdfObjectUrl)URL.revokeObjectURL(activePdfObjectUrl);activePdfObjectUrl=URL.createObjectURL(item.blob);const meta=(portalData.pdfDocuments||[]).find(d=>d.id===fileId);document.getElementById('pdfPreviewTitle').textContent=meta?meta.title:'OFFICIAL PDF PREVIEW';document.getElementById('pdfPreviewFrame').src=activePdfObjectUrl;document.getElementById('pdfPreviewModal').classList.add('open');document.body.style.overflow='hidden';}catch(e){toast('UNABLE TO OPEN THE PDF FILE.');}}
 function closePdfPreview(){const modal=document.getElementById('pdfPreviewModal');if(modal)modal.classList.remove('open');const frame=document.getElementById('pdfPreviewFrame');if(frame)frame.src='about:blank';document.body.style.overflow='';if(activePdfObjectUrl){URL.revokeObjectURL(activePdfObjectUrl);activePdfObjectUrl=null;}}
-async function downloadPublishedPdf(fileId){try{const item=await getPdfFile(fileId);if(!item||!item.blob){toast('THE PDF FILE IS NOT AVAILABLE IN THIS BROWSER.');return;}const url=URL.createObjectURL(item.blob);const a=document.createElement('a');a.href=url;a.download=item.fileName||'official-document.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){toast('UNABLE TO DOWNLOAD THE PDF FILE.');}}
+async function downloadPublishedPdf(fileId){try{const item=await getPdfFile(fileId);if(!item||!item.blob){toast('THE PDF FILE IS NOT AVAILABLE.');return;}const url=URL.createObjectURL(item.blob);const a=document.createElement('a');a.href=url;a.download=item.fileName||'official-document.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){toast('UNABLE TO DOWNLOAD THE PDF FILE.');}}
 async function deletePublishedPdf(fileId){if(!isChief())return;const doc=(portalData.pdfDocuments||[]).find(d=>d.id===fileId);if(!doc||!confirm('REMOVE THIS PUBLISHED PDF FROM THE PORTAL?'))return;try{await removePdfFile(fileId);portalData.pdfDocuments=portalData.pdfDocuments.filter(d=>d.id!==fileId);saveData();renderPdfDocuments();toast('PUBLISHED PDF REMOVED.');}catch(e){toast('THE PDF COULD NOT BE REMOVED.');}}
 function formatBytes(bytes){if(bytes<1024*1024)return (bytes/1024).toFixed(0)+' KB';return (bytes/(1024*1024)).toFixed(2)+' MB';}
-async function publishPdf(event){event.preventDefault();if(!isChief()){toast('CHIEF COORDINATOR ACCESS REQUIRED.');return;}const file=document.getElementById('pdfFile').files[0];if(!file){toast('PLEASE SELECT A PDF FILE.');return;}if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('ONLY PDF DOCUMENTS MAY BE UPLOADED.');return;}const signature=await file.slice(0,5).text();if(signature!=='%PDF-'){alert('THE SELECTED FILE DOES NOT CONTAIN A VALID PDF HEADER. PLEASE SELECT A GENUINE PDF DOCUMENT.');return;}if(file.size>15*1024*1024){alert('THE SELECTED PDF EXCEEDS THE 15 MB LIMIT.');return;}if(file.size===0){alert('THE SELECTED FILE IS EMPTY.');return;}const idValue=id();const metadata={id:idValue,title:document.getElementById('pdfTitle').value.trim(),reference:document.getElementById('pdfReference').value.trim(),category:document.getElementById('pdfCategory').value,issueDate:document.getElementById('pdfIssueDate').value,audience:document.getElementById('pdfAudience').value,description:document.getElementById('pdfDescription').value.trim(),fileName:file.name,fileSize:file.size,fileSizeLabel:formatBytes(file.size),publishedAt:new Date().toISOString(),publishedBy:currentUserId};const btn=event.submitter;if(btn){btn.disabled=true;btn.textContent='PUBLISHING…';}try{await storePdfFile({id:idValue,blob:file,fileName:file.name,mimeType:'application/pdf'});portalData.pdfDocuments=portalData.pdfDocuments||[];portalData.pdfDocuments.push(metadata);saveData();event.target.reset();renderPdfDocuments();toast('PDF PUBLISHED. IT IS NOW LISTED IN THE OFFICIAL PDF LIBRARY.');}catch(e){console.error(e);alert('THE PDF COULD NOT BE SAVED IN THIS BROWSER. CHECK AVAILABLE STORAGE SPACE AND TRY AGAIN.');}finally{if(btn){btn.disabled=false;btn.textContent='PUBLISH OFFICIAL PDF';}}}
+async function publishPdf(event){event.preventDefault();if(!isChief()){toast('CHIEF COORDINATOR ACCESS REQUIRED.');return;}const file=document.getElementById('pdfFile').files[0];if(!file){toast('PLEASE SELECT A PDF FILE.');return;}if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('ONLY PDF DOCUMENTS MAY BE UPLOADED.');return;}const signature=await file.slice(0,5).text();if(signature!=='%PDF-'){alert('THE SELECTED FILE DOES NOT CONTAIN A VALID PDF HEADER. PLEASE SELECT A GENUINE PDF DOCUMENT.');return;}if(file.size>15*1024*1024){alert('THE SELECTED PDF EXCEEDS THE 15 MB LIMIT.');return;}if(file.size===0){alert('THE SELECTED FILE IS EMPTY.');return;}const idValue=id();const metadata={id:idValue,title:document.getElementById('pdfTitle').value.trim(),reference:document.getElementById('pdfReference').value.trim(),category:document.getElementById('pdfCategory').value,issueDate:document.getElementById('pdfIssueDate').value,audience:document.getElementById('pdfAudience').value,description:document.getElementById('pdfDescription').value.trim(),fileName:file.name,fileSize:file.size,fileSizeLabel:formatBytes(file.size),publishedAt:new Date().toISOString(),publishedBy:currentUserId};const btn=event.submitter;if(btn){btn.disabled=true;btn.textContent='PUBLISHING…';}try{await storePdfFile({id:idValue,blob:file,fileName:file.name,mimeType:'application/pdf'});portalData.pdfDocuments=portalData.pdfDocuments||[];portalData.pdfDocuments.push(metadata);saveData();event.target.reset();renderPdfDocuments();toast('PDF PUBLISHED. IT IS NOW LISTED IN THE OFFICIAL PDF LIBRARY.');}catch(e){console.error(e);alert('THE PDF COULD NOT BE SAVED. CHECK AVAILABLE STORAGE SPACE AND TRY AGAIN.');}finally{if(btn){btn.disabled=false;btn.textContent='PUBLISH OFFICIAL PDF';}}}
 function setChiefWorkspace(enabled){
  const navButtons=[...document.querySelectorAll('#main-nav button')];
  navButtons.forEach(btn=>{
@@ -2157,11 +2189,11 @@ function setChiefWorkspace(enabled){
 }
 
 function updateChiefMetrics(){const sub=document.getElementById('chiefSubmissionCount');const qry=document.getElementById('chiefQueryCount');if(sub)sub.textContent=portalData.submissions.filter(s=>s.status!=='REVIEWED').length;if(qry)qry.textContent=portalData.queries.filter(q=>!q.reply).length;}
-function handlePortalLogin(event){event.preventDefault();const role=document.getElementById('loginRole').value;const maintenanceActive=getMaintenanceState().active;if(maintenanceActive&&role!=='CHIEF_COORDINATOR'){toast('ONLY THE CHIEF COORDINATOR MAY ACCESS THE PORTAL DURING MAINTENANCE.');updateMaintenanceUI();return;}const userid=document.getElementById('loginUserid').value.trim();const passcode=document.getElementById('loginPasscode').value;
+function handlePortalLogin(event){event.preventDefault();const role=document.getElementById('loginRole').value;if(role==='EXTERNAL_EXAMINER'){if(getMaintenanceState().active){toast('PORTAL ACCESS IS SUSPENDED DURING SCHEDULED MAINTENANCE.');return;}authenticateExternalExaminer(document.getElementById('loginUserid').value.trim(),document.getElementById('loginPasscode').value);return;}const maintenanceActive=getMaintenanceState().active;if(maintenanceActive&&role!=='CHIEF_COORDINATOR'){toast('ONLY THE CHIEF COORDINATOR MAY ACCESS THE PORTAL DURING MAINTENANCE.');updateMaintenanceUI();return;}const userid=document.getElementById('loginUserid').value.trim();const passcode=document.getElementById('loginPasscode').value;
  const credentials={SCHOOL_ADMIN:{userid:'TSSJPSMLK050',password:'R71221072260'},COUNCIL_OFFICER:{userid:'260034633744',password:'24/11/2011'},CHIEF_COORDINATOR:{userid:'CISCE9TSSJPSMLKADMIN2027050STJOSEPHSCHOOLMALAKPETHYDERABAD500036888',password:'RE–EXAMINATION'}};
  const match=credentials[role];if(!match||userid!==match.userid||passcode!==match.password){alert('INVALID CREDENTIALS. PLEASE VERIFY THE LOGIN ID AND PASSCODE.');document.getElementById('loginPasscode').value='';return;}
  currentRole=role;currentUserId=userid;document.body.classList.toggle('is-chief',isChief());const chiefMode=isChief();setChiefWorkspace(chiefMode);document.getElementById('submissionSectionHeading').textContent=chiefMode?'INCOMING SCHOOL SUBMISSIONS':'SCHOOL SUBMISSIONS';document.getElementById('submissionSectionDescription').textContent=chiefMode?'Official submissions received from school administrators. Review and update their status here.':'Submit reports, declarations and information requested by the Chief Coordinator.';document.getElementById('querySectionHeading').textContent=chiefMode?'INCOMING SCHOOL QUERIES':'CLARIFICATIONS & ADMINISTRATIVE QUERIES';document.getElementById('querySectionDescription').textContent=chiefMode?'Queries received from schools. The Chief Coordinator may issue or update the official response.':'Schools may submit questions; the Chief Coordinator can publish a response.';document.getElementById('currentRoleLabel').textContent=role.replaceAll('_',' ')+' · '+userid;document.getElementById('loginOverlay').style.display='none';document.getElementById('mainAppContainer').style.display='block';document.getElementById('loginRole').disabled=false;document.getElementById('maintenanceLoginBackBtn').style.display='none';document.body.classList.remove('maintenance-login');document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('active'));document.getElementById('home-view').classList.add('active');document.querySelectorAll('#main-nav button').forEach(b=>b.classList.remove('active'));document.querySelector('#main-nav button').classList.add('active');renderAll();updateCandidateReleaseUI();updateMaintenanceUI();toast('AUTHENTICATED SUCCESSFULLY.');}
-function handleLogout(){if(!confirm('TERMINATE THE CURRENT PORTAL SESSION?'))return;currentRole='';currentUserId='';document.body.classList.remove('is-chief');setChiefWorkspace(false);document.getElementById('submissionSectionHeading').textContent='SCHOOL SUBMISSIONS';document.getElementById('submissionSectionDescription').textContent='Submit reports, declarations and information requested by the Chief Coordinator.';document.getElementById('querySectionHeading').textContent='CLARIFICATIONS & ADMINISTRATIVE QUERIES';document.getElementById('querySectionDescription').textContent='Schools may submit questions; the Chief Coordinator can publish a response.';document.getElementById('mainAppContainer').style.display='none';document.getElementById('loginOverlay').style.display='flex';document.getElementById('loginPasscode').value='';document.getElementById('loginUserid').value='';document.getElementById('candidateDetails').hidden=true;document.getElementById('loginRole').disabled=false;updateMaintenanceUI();}
+function handleLogout(){if(!confirm('TERMINATE THE CURRENT PORTAL SESSION?'))return;currentRole='';currentUserId='';document.body.classList.remove('is-chief','is-external');setChiefWorkspace(false);document.getElementById('submissionSectionHeading').textContent='SCHOOL SUBMISSIONS';document.getElementById('submissionSectionDescription').textContent='Submit reports, declarations and information requested by the Chief Coordinator.';document.getElementById('querySectionHeading').textContent='CLARIFICATIONS & ADMINISTRATIVE QUERIES';document.getElementById('querySectionDescription').textContent='Schools may submit questions; the Chief Coordinator can publish a response.';document.getElementById('mainAppContainer').style.display='none';document.getElementById('loginOverlay').style.display='flex';document.getElementById('loginPasscode').value='';document.getElementById('loginUserid').value='';document.getElementById('candidateDetails').hidden=true;document.getElementById('loginRole').disabled=false;updateMaintenanceUI();}
 function card(title,meta,body,actions=''){return `<article class="record-card"><h3>${esc(title)}</h3><div class="record-meta">${meta}</div><p>${esc(body)}</p>${actions?`<div class="form-actions">${actions}</div>`:''}</article>`;}
 function deleteRecord(collection,recordId){if(!isChief())return;const labels={circulars:'CIRCULAR',announcements:'ANNOUNCEMENT',deadlines:'CALENDAR ITEM',meetings:'MEETING',schools:'SCHOOL RECORD'};if(!confirm('DELETE THIS '+(labels[collection]||'RECORD')+'? THIS CANNOT BE UNDONE.'))return;portalData[collection]=portalData[collection].filter(x=>(collection==='schools'?x.code:x.id)!==recordId);saveData();renderAll();toast('RECORD REMOVED.');}
 function adminDelete(collection,recordId){return isChief()?`<button class="btn-action btn-small btn-danger" onclick="deleteRecord('${collection}','${recordId}')">REMOVE</button>`:'';}
@@ -2190,9 +2222,242 @@ submitForm('announcementForm',e=>{e.preventDefault();if(!isChief())return;portal
 submitForm('deadlineForm',e=>{e.preventDefault();if(!isChief())return;portalData.deadlines.push({id:id(),title:document.getElementById('deadlineTitle').value.trim(),date:document.getElementById('deadlineDate').value,time:document.getElementById('deadlineTime').value,details:document.getElementById('deadlineDetails').value.trim()});saveData();e.target.reset();renderAll();toast('CALENDAR ITEM ADDED.');});
 submitForm('meetingForm',e=>{e.preventDefault();if(!isChief())return;portalData.meetings.push({id:id(),title:document.getElementById('meetingTitle').value.trim(),date:document.getElementById('meetingDate').value,venue:document.getElementById('meetingVenue').value.trim(),agenda:document.getElementById('meetingAgenda').value.trim()});saveData();e.target.reset();renderAll();toast('MEETING PUBLISHED.');});
 submitForm('schoolForm',e=>{e.preventDefault();if(!isChief())return;const code=document.getElementById('schoolCode').value.trim().toUpperCase();if(portalData.schools.some(s=>s.code.toUpperCase()===code)){alert('THIS SCHOOL CODE ALREADY EXISTS.');return;}portalData.schools.push({name:document.getElementById('schoolName').value.trim(),code,address:document.getElementById('schoolAddress').value.trim(),head:document.getElementById('schoolHead').value.trim(),contact:document.getElementById('schoolContact').value.trim(),email:document.getElementById('schoolEmail').value.trim(),source:'CHIEF COORDINATOR DIRECTORY ENTRY'});saveData();e.target.reset();renderAll();toast('SCHOOL RECORD ADDED.');});
-submitForm('submissionForm',e=>{e.preventDefault();if(currentRole!=='SCHOOL_ADMIN'||isChief()){toast('ONLY SCHOOL ADMINISTRATOR ACCOUNTS MAY SUBMIT INFORMATION TO THE CHIEF COORDINATOR.');return;}portalData.submissions.push({id:id(),type:document.getElementById('submissionType').value,reference:document.getElementById('submissionReference').value.trim(),details:document.getElementById('submissionDetails').value.trim(),schoolCode:currentUserId,createdAt:new Date().toLocaleString('en-IN'),status:'PENDING'});saveData();e.target.reset();renderSubmissions();renderAdminOverview();toast('SUBMISSION RECORDED IN THIS BROWSER.');});
+submitForm('submissionForm',e=>{e.preventDefault();if(currentRole!=='SCHOOL_ADMIN'||isChief()){toast('ONLY SCHOOL ADMINISTRATOR ACCOUNTS MAY SUBMIT INFORMATION TO THE CHIEF COORDINATOR.');return;}portalData.submissions.push({id:id(),type:document.getElementById('submissionType').value,reference:document.getElementById('submissionReference').value.trim(),details:document.getElementById('submissionDetails').value.trim(),schoolCode:currentUserId,createdAt:new Date().toLocaleString('en-IN'),status:'PENDING'});saveData();e.target.reset();renderSubmissions();renderAdminOverview();toast('SUBMISSION RECORDED.');});
 submitForm('queryForm',e=>{e.preventDefault();if(currentRole!=='SCHOOL_ADMIN'||isChief()){toast('ONLY SCHOOL ADMINISTRATOR ACCOUNTS MAY SUBMIT QUERIES TO THE CHIEF COORDINATOR.');return;}portalData.queries.push({id:id(),subject:document.getElementById('querySubject').value.trim(),reference:document.getElementById('queryReference').value.trim(),details:document.getElementById('queryDetails').value.trim(),schoolCode:currentUserId,createdAt:new Date().toLocaleString('en-IN'),reply:''});saveData();e.target.reset();renderQueries();renderAdminOverview();toast('QUERY SUBMITTED.');});
 document.addEventListener('DOMContentLoaded',()=>{const maintenanceForm=document.getElementById('maintenanceSettingsForm');if(maintenanceForm)maintenanceForm.addEventListener('submit',saveMaintenanceSettings);const releaseForm=document.getElementById('candidateReleaseForm');if(releaseForm)releaseForm.addEventListener('submit',saveCandidateReleaseSettings);loadMaintenanceSettingsToForm();loadCandidateReleaseForm();updateMaintenanceUI();updateCandidateReleaseUI();setInterval(updateMaintenanceUI,1000);setInterval(updateCandidateReleaseUI,1000);document.getElementById('candidateSearch').addEventListener('input',filterCandidateRecords);document.getElementById('pdfUploadForm').addEventListener('submit',publishPdf);document.getElementById('pdfSearch').addEventListener('input',renderPdfDocuments);document.getElementById('pdfCategoryFilter').addEventListener('change',renderPdfDocuments);document.getElementById('pdfSort').addEventListener('change',renderPdfDocuments);const clock=document.getElementById('liveGoogleClock');const tick=()=>clock.textContent='LIVE PORTAL DATE & TIME : '+new Date().toLocaleString('en-IN',{weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});tick();setInterval(tick,1000);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePdfPreview();});});
+
+/* SUBJECT-RESTRICTED EXTERNAL EXAMINER MARKS MODULE.
+   Demonstration storage only: localStorage is browser/device-specific.
+   A production deployment needs server-side authentication and a shared database/API. */
+const EXTERNAL_ACCOUNTS = [{"key": "ENGLISH_LANGUAGE", "subject": "English Language", "userid": "EX-ENGLANG-2027", "password": "ELang#27Dec!15", "date": "2026-12-12", "max": 15, "rubric": "G1"}, {"key": "ENGLISH_LITERATURE", "subject": "English Literature", "userid": "EX-ENGLIT-2027", "password": "ELit#27Dec!15", "date": "2026-12-14", "max": 15, "rubric": "G1"}, {"key": "HISTORY_CIVICS", "subject": "History & Civics", "userid": "EX-HISTCIV-2027", "password": "Hist#27Dec!15", "date": "2026-12-16", "max": 15, "rubric": "G1"}, {"key": "MATHEMATICS", "subject": "Mathematics", "userid": "EX-MATH-2027", "password": "Math#27Dec!15", "date": "2026-12-18", "max": 15, "rubric": "G1"}, {"key": "COMMERCIAL_APPLICATIONS", "subject": "Commercial Applications", "userid": "EX-COMAPP-2027", "password": "ComApp#27Dec!60", "date": "2026-12-20", "max": 60, "rubric": "G3C"}, {"key": "CHEMISTRY", "subject": "Chemistry", "userid": "EX-CHEM-2027", "password": "Chem#27Dec!15", "date": "2026-12-22 / 2026-12-23", "max": 15, "rubric": "G1"}, {"key": "COMPUTER_APPLICATIONS", "subject": "Computer Applications", "userid": "EX-COMPUTER-2027", "password": "Java#27Dec!60", "date": "2026-12-25", "max": 60, "rubric": "G3J"}, {"key": "SECOND_LANGUAGE", "subject": "II Language — Hindi / Telugu", "userid": "EX-LANG2-2027", "password": "Lang2#27Dec!15", "date": "2026-12-28", "max": 15, "rubric": "G1"}, {"key": "PHYSICS", "subject": "Physics", "userid": "EX-PHYS-2027", "password": "Phys#27Dec!15", "date": "2026-12-30 / 2026-12-31", "max": 15, "rubric": "G1"}, {"key": "GEOGRAPHY", "subject": "Geography", "userid": "EX-GEO-2027", "password": "Geo#27Dec!15", "date": "2027-01-02", "max": 15, "rubric": "G1"}, {"key": "BIOLOGY", "subject": "Biology", "userid": "EX-BIO-2027", "password": "Bio#27Dec!15", "date": "2027-01-04 / 2027-01-05", "max": 15, "rubric": "G1"}];
+let activeExternalAccount = null;
+/* =====================================================
+   SUBJECT-WISE EXTERNAL ASSESSMENT ACCESS CONTROL
+   OPENING: 09:00 A.M. IST ON FIRST SCHEDULED DATE
+   CLOSING: 11:59:59 P.M. IST ON FINAL SCHEDULED DATE
+   ===================================================== */
+
+function getExternalSubjectWindow(account) {
+    const dates = account.date.split('/').map(d => d.trim());
+
+    const firstDate = dates[0];
+    const finalDate = dates[dates.length - 1];
+
+    return {
+        opensAt: new Date(firstDate + 'T09:00:00+05:30'),
+        closesAt: new Date(finalDate + 'T23:59:59+05:30')
+    };
+}
+
+function getExternalWindowStatus(account) {
+    if (!account) return 'closed';
+
+    const window = getExternalSubjectWindow(account);
+    const now = Date.now();
+
+    if (now < window.opensAt.getTime()) {
+        return 'not-open';
+    }
+
+    if (now > window.closesAt.getTime()) {
+        return 'closed';
+    }
+
+    return 'open';
+}
+/* =====================================================
+   AUTOMATIC SUBJECT-WISE EXTERNAL LOGIN CLOSURE
+   DEADLINE: 11:59:59 P.M. IST ON FINAL SCHEDULED DATE
+   ===================================================== */
+
+function getExternalSubjectDeadline(account) {
+    const finalDate = account.date
+        .split('/')
+        .pop()
+        .trim();
+
+    return new Date(finalDate + 'T23:59:59+05:30');
+}
+
+function isExternalSubjectClosed(account) {
+    if (!account) return true;
+
+    return Date.now() > getExternalSubjectDeadline(account).getTime();
+}
+
+const EXTERNAL_MARKS_KEY = 'cisce_ix_external_marks_demo_v1';
+const EXTERNAL_RUBRICS = {
+ G1:[{key:'knowledge',label:'SUBJECT KNOWLEDGE',max:4},{key:'evidence',label:'EVIDENCE / ACCURACY',max:3},{key:'application',label:'APPLICATION / ANALYSIS',max:3},{key:'presentation',label:'PRESENTATION',max:2},{key:'viva',label:'VIVA AND RESPONSES',max:3}],
+ G3C:[{key:'concepts',label:'COMMERCIAL CONCEPTS',max:15},{key:'evidence',label:'EVIDENCE AND ANALYSIS',max:10},{key:'application',label:'APPLICATION',max:10},{key:'recommendations',label:'RECOMMENDATIONS',max:5},{key:'defence',label:'PRESENTATION AND PROJECT DEFENCE',max:10},{key:'viva',label:'EXTERNAL VIVA',max:10}],
+ G3J:[{key:'correctness',label:'PROGRAM CORRECTNESS',max:15},{key:'logic',label:'ALGORITHM AND LOGIC',max:10},{key:'java',label:'USE OF PRESCRIBED CLASS IX JAVA CONCEPTS',max:10},{key:'testing',label:'TESTING / DEBUGGING',max:5},{key:'documentation',label:'CODE QUALITY / DOCUMENTATION',max:10},{key:'demonstration',label:'DEMONSTRATION AND VIVA',max:10}]
+};
+function getExternalMarks(){try{const x=JSON.parse(localStorage.getItem(EXTERNAL_MARKS_KEY)||'[]');return Array.isArray(x)?x:[];}catch(e){return [];}}
+function saveExternalMarks(rows){try{localStorage.setItem(EXTERNAL_MARKS_KEY,JSON.stringify(rows));return true;}catch(e){alert('LOCAL STORAGE IS UNAVAILABLE OR FULL. NO MARKS WERE SAVED.');return false;}}
+function authenticateExternalExaminer(userid,password){
+ const account=EXTERNAL_ACCOUNTS.find(a=>a.userid===userid&&a.password===password);
+ if(!account){alert('INVALID EXTERNAL EXAMINER CREDENTIALS. PLEASE VERIFY THE SUBJECT LOGIN ID AND PASSCODE.');document.getElementById('loginPasscode').value='';return;}
+ // SUBJECT-WISE OPENING AND CLOSING VERIFICATION
+
+const accessStatus = getExternalWindowStatus(account);
+const subjectWindow = getExternalSubjectWindow(account);
+
+if (accessStatus === 'not-open') {
+
+    alert(
+        'ACCESS NOT YET ACTIVATED.\n\n' +
+        account.subject.toUpperCase() +
+        ' EXTERNAL ASSESSMENT LOGIN WILL OPEN ON:\n\n' +
+        subjectWindow.opensAt.toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            dateStyle: 'long',
+            timeStyle: 'short'
+        }) +
+        ' IST'
+    );
+
+    document.getElementById('loginUserid').value = '';
+    document.getElementById('loginPasscode').value = '';
+
+    return;
+}
+
+if (accessStatus === 'closed') {
+
+    alert(
+        'ACCESS DENIED.\n\n' +
+        'THE MARKS-ENTRY WINDOW FOR ' +
+        account.subject.toUpperCase() +
+        ' HAS CLOSED.\n\n' +
+        'CONTACT THE CHIEF COORDINATOR FOR AUTHORISED ADMINISTRATIVE ACTION.'
+    );
+
+    document.getElementById('loginUserid').value = '';
+    document.getElementById('loginPasscode').value = '';
+
+    return;
+}
+// AUTOMATIC SUBJECT DEADLINE VERIFICATION
+if (isExternalSubjectClosed(account)) {
+    alert(
+        'ACCESS HAS BEEN DENIED.\n\n' +
+        'THE MARKS – ENTRY WINDOW FOR THE ' +
+        account.subject.toUpperCase() +
+        ' EXTERNAL ASSESSMENT HAS BEEN OFFICIALLY CLOSED.\n\n' +
+        'THE PRESCRIBED DEADLINE HAS EXPIRED. ' +
+        'CONTACT THE CISCE CHIEF COORDINATOR [CLASS – IX] FOR ANY ' +
+        'AUTHORISED ADMINISTRATIVE ACTION.'
+    );
+
+    document.getElementById('loginPasscode').value = '';
+    document.getElementById('loginUserid').value = '';
+    return;
+}
+
+ activeExternalAccount=account;currentRole='EXTERNAL_EXAMINER';currentUserId=account.userid;
+ document.body.classList.remove('is-chief');document.body.classList.add('is-external');
+ document.getElementById('currentRoleLabel').textContent='EXTERNAL EXAMINER · '+account.subject.toUpperCase();
+ document.getElementById('loginOverlay').style.display='none';document.getElementById('mainAppContainer').style.display='block';
+ document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('active'));document.getElementById('external-view').classList.add('active');
+ document.getElementById('externalSubjectLine').textContent='SUBJECT ALLOTTED: '+account.subject.toUpperCase()+' · MAXIMUM: '+account.max+' MARKS';
+ document.getElementById('externalScheduleLine').textContent='SCHEDULE: '+account.date+' · REPORTING 08:30 A.M. IST · COMMENCEMENT 09:00 A.M. IST';
+ document.getElementById('externalRubricHeading').textContent=account.subject.toUpperCase()+' — EXTERNAL MARKING COMPONENTS';
+ const rubric=EXTERNAL_RUBRICS[account.rubric];
+ document.getElementById('externalRubricSummary').textContent='TOTAL EXTERNAL MARKS: '+account.max+' · ENTER A WHOLE NUMBER FOR EACH COMPONENT. THE SYSTEM VALIDATES EACH COMPONENT AND THE OVERALL TOTAL.';
+ document.getElementById('externalMaximumLabel').textContent=account.max+' MARKS';
+ document.getElementById('externalRubricFields').innerHTML=rubric.map((r,i)=>`<div class="form-field"><label for="extmark_${r.key}">${i+1}. ${r.label} — MAX ${r.max}</label><input id="extmark_${r.key}" type="number" min="0" max="${r.max}" step="1" required inputmode="numeric" placeholder="0 TO ${r.max}" oninput="updateExternalTotal()"></div>`).join('')+`<div class="form-field full"><div class="external-total">TOTAL AWARDED: <span id="externalCalculatedTotal">0</span> / ${account.max}</div></div>`;
+ const select=document.getElementById('externalCandidateSelect');
+ select.innerHTML='<option value="">SELECT HALL TICKET NUMBER</option>'+CANDIDATE_RECORDS.map(c=>`<option value="${esc(c.hallTicket)}">${esc(c.hallTicket)} — ${esc(c.name)}</option>`).join('');
+ select.onchange=()=>{const c=CANDIDATE_RECORDS.find(x=>x.hallTicket===select.value);document.getElementById('externalCandidateName').value=c?c.name:'';};
+ renderExternalSubmissions();toast('EXTERNAL EXAMINER AUTHENTICATED. SUBJECT RESTRICTIONS APPLIED.');
+}
+function clearExternalCandidateName(){const n=document.getElementById('externalCandidateName');if(n)n.value='';const t=document.getElementById('externalCalculatedTotal');if(t)t.textContent='0';}
+function updateExternalTotal(){if(!activeExternalAccount)return;let total=0;EXTERNAL_RUBRICS[activeExternalAccount.rubric].forEach(r=>{const el=document.getElementById('extmark_'+r.key);const v=el&&el.value!==''?Number(el.value):0;if(Number.isFinite(v))total+=v;});const out=document.getElementById('externalCalculatedTotal');if(out)out.textContent=total;}
+function submitExternalMarks(event){
+ event.preventDefault();if(!activeExternalAccount||currentRole!=='EXTERNAL_EXAMINER'){toast('EXTERNAL EXAMINER AUTHENTICATION REQUIRED.');return;}
+ 
+// FINAL DEADLINE CHECK BEFORE SAVING ANY MARKS
+if (isExternalSubjectClosed(activeExternalAccount)) {
+    alert(
+        'SUBJECT MARKS-ENTRY DEADLINE HAS EXPIRED. ' +
+        'NO FURTHER MARKS CAN BE SUBMITTED.'
+    );
+
+    forceExternalDeadlineLogout();
+    return;
+}
+// VERIFY SUBJECT ACCESS WINDOW BEFORE SAVING MARKS
+
+if (getExternalWindowStatus(activeExternalAccount) !== 'open') {
+
+    alert(
+        'MARKS SUBMISSION IS NOT PERMITTED.\n\n' +
+        'THE AUTHORISED SUBJECT ASSESSMENT WINDOW IS NOT OPEN.'
+    );
+
+    forceExternalDeadlineLogout();
+
+    return;
+}
+function forceExternalDeadlineLogout() {
+    if (!activeExternalAccount) return;
+
+    activeExternalAccount = null;
+    currentRole = '';
+    currentUserId = '';
+
+    document.body.classList.remove('is-external');
+
+    document.getElementById('mainAppContainer').style.display = 'none';
+    document.getElementById('loginOverlay').style.display = 'flex';
+
+    document.getElementById('loginUserid').value = '';
+    document.getElementById('loginPasscode').value = '';
+
+    alert(
+        'EXTERNAL EXAMINER SESSION TERMINATED.\n\n' +
+        'THE SUBJECT-SPECIFIC MARKS-ENTRY WINDOW HAS CLOSED.'
+    );
+}
+
+// CHECK THE ACTIVE EXTERNAL SESSION EVERY SECOND
+setInterval(function () {
+
+    if (
+        activeExternalAccount &&
+        getExternalWindowStatus(activeExternalAccount) !== 'open'
+    ) {
+
+        forceExternalDeadlineLogout();
+
+    }
+
+}, 1000);
+
+ const ht=document.getElementById('externalCandidateSelect').value,candidate=CANDIDATE_RECORDS.find(c=>c.hallTicket===ht);
+ if(!candidate){alert('SELECT A VALID CANDIDATE HALL TICKET NUMBER.');return;}
+ const rubric=EXTERNAL_RUBRICS[activeExternalAccount.rubric],marks={};let total=0;
+ for(const r of rubric){const el=document.getElementById('extmark_'+r.key),raw=el.value;if(raw===''){alert('COMPLETE EVERY MARKING COMPONENT BEFORE SUBMISSION.');el.focus();return;}const v=Number(raw);if(!Number.isInteger(v)||v<0||v>r.max){alert(r.label+' MUST BE A WHOLE NUMBER BETWEEN 0 AND '+r.max+'.');el.focus();return;}marks[r.key]=v;total+=v;}
+ if(total>activeExternalAccount.max){alert('THE TOTAL EXCEEDS THE PRESCRIBED MAXIMUM.');return;}
+ const rows=getExternalMarks();if(rows.some(x=>x.hallTicket===ht&&x.subjectKey===activeExternalAccount.key)){alert('MARKS FOR THIS CANDIDATE AND SUBJECT HAVE ALREADY BEEN SUBMITTED. CONTACT THE CHIEF COORDINATOR FOR AN AUTHORISED CORRECTION.');return;}
+ const record={id:'EXT-'+Date.now()+'-'+Math.random().toString(36).slice(2,7).toUpperCase(),hallTicket:ht,candidateName:candidate.name,subjectKey:activeExternalAccount.key,subject:activeExternalAccount.subject,maximum:activeExternalAccount.max,marks,total,remarks:document.getElementById('externalExaminerRemarks').value.trim(),examinerId:activeExternalAccount.userid,submittedAt:new Date().toISOString(),status:'SUBMITTED'};
+ if(!saveExternalMarks([...rows,record]))return;
+ document.getElementById('externalMarksForm').reset();clearExternalCandidateName();renderExternalSubmissions();
+ alert('EXTERNAL MARKS RECORDED IN THE CENTRAL SERVER.');
+}
+function renderExternalSubmissions(){
+ const box=document.getElementById('externalSubmissionList');if(!box||!activeExternalAccount)return;
+ const rows=getExternalMarks().filter(x=>x.subjectKey===activeExternalAccount.key);
+ if(!rows.length){box.innerHTML='<div class="empty-state">NO MARKS HAVE BEEN SUBMITTED FOR THIS SUBJECT IN THE CISCE DATABASE.</div>';return;}
+ box.innerHTML=rows.map(x=>`<article class="record-card"><div class="external-entry-row"><div><h3>${esc(x.candidateName)}</h3><div class="record-meta">HALL TICKET: ${esc(x.hallTicket)} · ${esc(x.subject)}</div></div><span class="pill done">${x.total} / ${x.maximum} MARKS — SUBMITTED</span></div><p>SUBMITTED: ${new Date(x.submittedAt).toLocaleString('en-IN')}</p></article>`).join('');
+}
+function exportExternalMarksCSV(){
+ if(!activeExternalAccount)return;const rows=getExternalMarks().filter(x=>x.subjectKey===activeExternalAccount.key);if(!rows.length){toast('NO SUBJECT SUBMISSIONS AVAILABLE FOR EXPORT.');return;}
+ const rubric=EXTERNAL_RUBRICS[activeExternalAccount.rubric],headers=['HALL TICKET','CANDIDATE NAME','SUBJECT',...rubric.map(r=>r.label),'TOTAL','MAXIMUM','EXAMINER ID','SUBMITTED AT','REMARKS'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const lines=[headers.map(q).join(','),...rows.map(x=>[x.hallTicket,x.candidateName,x.subject,...rubric.map(r=>x.marks[r.key]),x.total,x.maximum,x.examinerId,x.submittedAt,x.remarks].map(q).join(','))];
+ const blob=new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='EXTERNAL_MARKS_'+activeExternalAccount.key+'.csv';a.click();URL.revokeObjectURL(url);
+}
+
 </script>
 </body>
 </html>
